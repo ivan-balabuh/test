@@ -1,0 +1,28 @@
+name: Jobs and condition workflow
+
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "Ім'я виконавця"
+        required: false
+        default: "Executer"
+
+jobs:
+  name_one:
+    name: Run first Job
+    runs-on: ubuntu-latest
+    steps:
+      - name: First
+        run: echo "First"
+
+      - name: Send greeting
+        if: github.event.inputs.name != 'Executer'
+        run: echo "Hello ${{ github.event.inputs.name }}"
+
+  name_two:
+    name: Run Second Job
+    runs-on: ubuntu-latest
+    steps:
+      - name: Second
+        run: echo "Second"
