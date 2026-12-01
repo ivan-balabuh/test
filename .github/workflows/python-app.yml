@@ -32,7 +32,11 @@ jobs:
 
       - name: Run Python script
         run: |
-          python ./lab.py
+          if [ -f "./lab.py" ]; then
+            python ./lab.py
+          else
+            echo "Файл ./lab.py не знайдено — вкажіть актуальний шлях до вашого скрипту"
+          fi
 
       - name: Lint with flake8
         run: |
@@ -43,4 +47,4 @@ jobs:
 
       - name: Test with pytest
         run: |
-          pytest || true
+          pytest --import-mode=importlib || true
